@@ -9,7 +9,8 @@ table, th {
 }
 td {
 	border: 1px solid black;
-	padding-left: 13px
+	padding-left: 13px;
+}
 
 /*tr#th1{
 	width: 45%;

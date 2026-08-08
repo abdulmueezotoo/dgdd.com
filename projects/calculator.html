@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator — Abdul Mueez Otoo</title>
+  <meta name="description" content="A working calculator built with plain HTML, CSS and JavaScript — a revamped project from dgdd.com.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .calc {
+      width: min(340px, 100%);
+      margin: 0 auto;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .calc-display {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: right;
+    }
+    .calc-display .expr {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      min-height: 1.3em;
+      font-family: var(--font-display);
+      word-break: break-all;
+    }
+    .calc-display .result {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--text);
+      min-height: 1.3em;
+      word-break: break-all;
+    }
+    .calc-keys {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .calc-keys button {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      padding: 16px 0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .calc-keys button:hover { border-color: var(--accent-1); }
+    .calc-keys button:active { transform: scale(0.94); background: var(--surface-2); }
+    .calc-keys .op { color: var(--accent-1); font-size: 1.3rem; }
+    .calc-keys .fn { color: var(--accent-2); }
+    .calc-keys .eq {
+      background: var(--grad);
+      color: #06121c;
+      border-color: transparent;
+      grid-column: span 2;
+    }
+    .calc-keys .eq:hover { filter: brightness(1.1); border-color: transparent; }
+  </style>
+</head>
+<body>
+
+  <main class="demo-page">
+    <div class="demo-nav">
+      <a class="back" href="../index.html#projects">← Back to portfolio</a>
+      <h1>Calculator 🧮</h1>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/abdulmueezotoo/dgdd.com" target="_blank" rel="noopener">View code ↗</a>
+    </div>
+
+    <div class="demo-shell">
+      <div class="calc" id="calc" aria-label="Calculator">
+        <div class="calc-display">
+          <div class="expr" id="expr">&nbsp;</div>
+          <div class="result" id="result">0</div>
+        </div>
+        <div class="calc-keys">
+          <button class="fn" data-k="CE">CE</button>
+          <button class="fn" data-k="C">C</button>
+          <button class="fn" data-k="back">⌫</button>
+          <button class="op" data-k="div">÷</button>
+
+          <button data-k="7">7</button>
+          <button data-k="8">8</button>
+          <button data-k="9">9</button>
+          <button class="op" data-k="mul">×</button>
+
+          <button data-k="4">4</button>
+          <button data-k="5">5</button>
+          <button data-k="6">6</button>
+          <button class="op" data-k="sub">−</button>
+
+          <button data-k="1">1</button>
+          <button data-k="2">2</button>
+          <button data-k="3">3</button>
+          <button class="op" data-k="add">+</button>
+
+          <button class="fn" data-k="neg">+/−</button>
+          <button data-k="0">0</button>
+          <button data-k="dot">.</button>
+          <button class="eq" data-k="eq">=</button>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">
+      💡 <strong>About this project:</strong> the original was a table of buttons that did nothing.
+      This revamp uses plain vanilla JavaScript — no eval, no libraries — with keyboard support
+      (digits, <kbd>+</kbd> <kbd>-</kbd> <kbd>*</kbd> <kbd>/</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd> <kbd>Backspace</kbd>).
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var resultEl = document.getElementById("result");
+      var exprEl = document.getElementById("expr");
+
+      var current = "";      // digits being typed
+      var previous = null;   // stored operand
+      var operator = null;   // pending operator
+      var justEvaluated = false;
+
+      function render() {
+        resultEl.textContent = current === "" ? "0" : current;
+        var ex = previous === null ? "" : format(previous) + " " + symbol(operator);
+        exprEl.textContent = ex || "\u00a0";
+      }
+
+      function format(n) {
+        if (!isFinite(n)) return "Error";
+        var s = String(Math.round(n * 1e10) / 1e10);
+        return s.length > 14 ? n.toExponential(6) : s;
+      }
+
+      function symbol(op) {
+        return { add: "+", sub: "−", mul: "×", div: "÷" }[op] || "";
+      }
+
+      function compute(a, op, b) {
+        switch (op) {
+          case "add": return a + b;
+          case "sub": return a - b;
+          case "mul": return a * b;
+          case "div": return b === 0 ? NaN : a / b;
+          default: return b;
+        }
+      }
+
+      function inputDigit(d) {
+        if (justEvaluated) { current = ""; justEvaluated = false; }
+        if (current.length >= 14) return;
+        current += d;
+        render();
+      }
+
+      function inputDot() {
+        if (justEvaluated) { current = "0"; justEvaluated = false; }
+        if (!current.includes(".")) current += current === "" ? "0." : ".";
+        render();
+      }
+
+      function setOperator(op) {
+        var val = parseFloat(current);
+        if (isNaN(val)) return;
+        if (operator && previous !== null && !justEvaluated) {
+          var res = compute(previous, operator, val);
+          if (isNaN(res)) { clearAll(); return; }
+          previous = res;
+          current = format(res);
+        } else {
+          previous = val;
+        }
+        operator = op;
+        justEvaluated = false;
+        render();
+      }
+
+      function evaluate() {
+        var val = parseFloat(current);
+        if (operator !== null && previous !== null && !isNaN(val)) {
+          var res = compute(previous, operator, val);
+          if (isNaN(res)) { clearAll(); return; }
+          current = format(res);
+          previous = null;
+          operator = null;
+          justEvaluated = true;
+        }
+        render();
+      }
+
+      function clearAll() {
+        current = ""; previous = null; operator = null; justEvaluated = false;
+        render();
+      }
+
+      function clearEntry() { current = ""; render(); }
+
+      function backspace() {
+        current = current.slice(0, -1);
+        render();
+      }
+
+      function negate() {
+        if (current === "") return;
+        current = current.startsWith("-") ? current.slice(1) : "-" + current;
+        render();
+      }
+
+      function percent() {
+        var val = parseFloat(current);
+        if (isNaN(val)) return;
+        current = format(val / 100);
+        render();
+      }
+
+      function handle(k) {
+        switch (k) {
+          case "0": case "1": case "2": case "3": case "4":
+          case "5": case "6": case "7": case "8": case "9":
+            inputDigit(k); break;
+          case "dot": inputDot(); break;
+          case "add": case "sub": case "mul": case "div":
+            setOperator(k); break;
+          case "eq": evaluate(); break;
+          case "CE": clearEntry(); break;
+          case "C": clearAll(); break;
+          case "back": backspace(); break;
+          case "neg": negate(); break;
+          case "pct": percent(); break;
+        }
+      }
+
+      document.getElementById("calc").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (btn) handle(btn.dataset.k);
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var k = e.key;
+        if (/^[0-9]$/.test(k)) handle(k);
+        else if (k === ".") handle("dot");
+        else if (k === "+") handle("add");
+        else if (k === "-") handle("sub");
+        else if (k === "*") handle("mul");
+        else if (k === "/") { e.preventDefault(); handle("div"); }
+        else if (k === "Enter" || k === "=") { e.preventDefault(); handle("eq"); }
+        else if (k === "Escape") handle("C");
+        else if (k === "Backspace") handle("back");
+        else if (k === "%") handle("pct");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

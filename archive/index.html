@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Archive — dgdd.com</title>
+  <meta name="description" content="The original dgdd.com files — where it all started. Preserved for history.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .archive-list { display: grid; gap: 12px; margin-top: 28px; }
+    .archive-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .archive-item:hover { transform: translateX(6px); border-color: rgba(45, 212, 191, 0.45); }
+    .archive-item .emoji { font-size: 1.5rem; }
+    .archive-item .info { flex: 1; min-width: 0; }
+    .archive-item h3 { font-family: var(--font-display); font-size: 1rem; }
+    .archive-item p { color: var(--text-dim); font-size: 0.85rem; }
+    .archive-item .go { color: var(--accent-1); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+    .note {
+      margin-top: 24px;
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-page">
+    <div class="demo-nav">
+      <a class="back" href="../index.html">← Back to portfolio</a>
+      <h1>The Archive 📦</h1>
+    </div>
+
+    <div class="demo-shell">
+      <p style="color: var(--text-dim);">
+        Every file from the original dgdd.com — the W3Schools-era experiments that started it all.
+        Kept exactly as they were, except the <code>C:\Users\...</code> image paths were fixed so the
+        images actually show. Revisit, cringe, enjoy.
+      </p>
+
+      <div class="archive-list">
+        <a class="archive-item" href="DOCUMENTS/index.html">
+          <span class="emoji">🖖</span>
+          <span class="info"><h3>index.html — "hello world"</h3><p>The very first file. An empty body with big dreams.</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/babaye.html">
+          <span class="emoji">📚</span>
+          <span class="info"><h3>babaye.html — the tutorial tour</h3><p>Headings, lists, tables, quotes, box model. The OG masterclass.</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/Calculator.html">
+          <span class="emoji">🧮</span>
+          <span class="info"><h3>Calculator.html — the brainless calculator</h3><p>All buttons, zero logic. Revamped version lives in /projects.</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/ToDo.html">
+          <span class="emoji">⚠️</span>
+          <span class="info"><h3>ToDo.html — "Research Task"</h3><p>Giant red "VIDEO NOT AVAILABLE", fake Linux logs, adult-content popup. Legendary.</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/about.html">
+          <span class="emoji">🏙️</span>
+          <span class="info"><h3>about.html — City Gallery</h3><p>"A website focused on technology and its future." London, Paris, Tokyo.</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/dgdd.html">
+          <span class="emoji">👋</span>
+          <span class="info"><h3>dgdd.html — "HELLO THERE"</h3><p>Cmon dude. Wanna see some real sh*t?</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/greynation.html">
+          <span class="emoji">🌫️</span>
+          <span class="info"><h3>greynation.html — life is grey</h3><p>Hello!! welcome to grey :)</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/curious.html">
+          <span class="emoji">🥂</span>
+          <span class="info"><h3>curious.html — chill out :)</h3><p>Champagne, Parpi, and lol — four gifs in a table.</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/flutter.html">
+          <span class="emoji">📱</span>
+          <span class="info"><h3>flutter.html — Android Development with Flutter</h3><p>"Flutter is uhmmmm ..... go find out yourself."</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/veritas.html">
+          <span class="emoji">🕯️</span>
+          <span class="info"><h3>veritas.html — holalaa</h3><p>"Veritas nobis lumen" — plus a rogue alert() outside the script tag.</p></span>
+          <span class="go">open →</span>
+        </a>
+        <a class="archive-item" href="DOCUMENTS/hey there.html">
+          <span class="emoji">📣</span>
+          <span class="info"><h3>hey there.html — web design</h3><p>CLICK HERE (not really) + document.write("Bham").</p></span>
+          <span class="go">open →</span>
+        </a>
+      </div>
+
+      <p class="note">
+        🧠 <strong>What's in the folders:</strong> <code>DOCUMENTS/</code> — all the HTML and the original
+        styles.css. <code>IMAGES/</code> — the photos, gifs, and 2018 WhatsApp videos. <code>SHOTS/</code> —
+        screenshots of ... stuff. Browse them all on GitHub:
+        <a href="https://github.com/abdulmueezotoo/dgdd.com/tree/master/archive" target="_blank" rel="noopener">archive/</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

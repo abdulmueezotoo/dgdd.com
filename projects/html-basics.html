@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML &amp; CSS Basics — Abdul Mueez Otoo</title>
+  <meta name="description" content="A cleaned-up tour of semantic HTML and CSS — originally my very first tutorial page.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .basics-demo { color: var(--text-dim); }
+    .basics-demo h3 { color: var(--text); font-family: var(--font-display); margin: 26px 0 8px; }
+    .basics-demo h3:first-child { margin-top: 0; }
+    .basics-demo p { margin-bottom: 10px; }
+    .basics-demo ul, .basics-demo ol { margin: 0 0 12px 24px; }
+    .basics-demo table {
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      width: 100%;
+      background: var(--bg);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .basics-demo th, .basics-demo td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .basics-demo th { background: var(--surface-2); color: var(--text); }
+    .basics-demo tr:nth-child(even) td { background: rgba(148, 163, 184, 0.06); }
+    .basics-demo .demo-img {
+      border-radius: 14px;
+      margin: 10px 0 4px;
+      box-shadow: var(--shadow);
+    }
+    .basics-demo mark { background: #fde047; color: #1e293b; padding: 2px 8px; border-radius: 6px; }
+    .basics-demo blockquote {
+      border-left: 4px solid var(--accent-2);
+      padding: 10px 18px;
+      background: var(--bg);
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-style: italic;
+    }
+    .basics-demo code, .basics-demo kbd, .basics-demo samp, .basics-demo var {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.88em;
+    }
+    .box-demo {
+      margin: 10px 0 18px;
+      padding: 14px 18px;
+      border: 3px solid var(--accent-1);
+      border-radius: 12px;
+      text-align: center;
+      color: var(--text);
+    }
+    .lang-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .lang-pills li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .lang-pills li a { color: var(--accent-1); }
+    .error-demo p {
+      display: inline-block;
+      background: #7c2d12;
+      color: #fdba74;
+      padding: 6px 14px;
+      border-radius: 8px;
+      margin: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="demo-page">
+    <div class="demo-nav">
+      <a class="back" href="../index.html#projects">← Back to portfolio</a>
+      <h1>HTML &amp; CSS Basics 🛠️</h1>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/abdulmueezotoo/dgdd.com" target="_blank" rel="noopener">View code ↗</a>
+    </div>
+
+    <div class="demo-shell basics-demo">
+      <h3>Hello! Welcome to my (very first) webpage</h3>
+      <p>This page was originally <em>babaye.html</em> — where I learned the fundamentals:
+        headings, text formatting, lists, quotes, tables and the CSS box model.
+        Here it is, cleaned up, with working images and fixed styles.</p>
+
+      <h3>Text formatting</h3>
+      <p>My favourite snack is <del>ice cream</del> banku and stew.</p>
+      <p>Convert 2<sup>5</sup> to 8<sub>3</sub>. The equation of a straight line: <var>y = mx + c</var></p>
+      <p><mark>Marked text — you can't miss it.</mark></p>
+
+      <h3>Lists</h3>
+      <ul style="list-style-type: circle;">
+        <li>richest man</li><li>tallest man</li><li>strong man</li>
+      </ul>
+      <ol type="a">
+        <li>Head</li><li>Shoulder</li><li>Knees</li><li>Feet</li>
+      </ol>
+      <dl>
+        <dt>Banku</dt><dd>White or black, best with okro stew</dd>
+        <dt>Coffee</dt><dd>Black hot drink that powers developers</dd>
+      </dl>
+
+      <h3>Quotes</h3>
+      <p>And he said: <q>In everything, put God first</q></p>
+      <blockquote>Actually I don't have an interesting novel than to talk of my best one and further talk about my best quote in it.</blockquote>
+
+      <h3>The CSS box model</h3>
+      <div class="box-demo">What about I put a box around my text — margin, border, padding.</div>
+
+      <h3>Errors look like this (class selectors)</h3>
+      <div class="error-demo">
+        <p>This is a</p><p>sample of</p><p>an error result.</p>
+      </div>
+
+      <h3>Horizontal list → pill nav</h3>
+      <ul class="lang-pills">
+        <li>Python</li><li>C++</li><li>Ruby</li><li>PHP</li><li>Java</li>
+        <li><a href="calculator.html">Flutter → Calculator</a></li>
+      </ul>
+
+      <h3>Images</h3>
+      <p>Originally these pointed at <code>C:\Users\Nana_Yaw\Desktop\...</code> — they only worked on one computer. Now they're relative paths, like everything should be.</p>
+      <img class="demo-img" src="../assets/img/loki.jpg" alt="greynation" style="width: 220px;">
+      <img class="demo-img" src="../assets/img/didi.jpg" alt="my face" style="width: 220px;">
+
+      <h3>A table — with working colspan this time</h3>
+      <table>
+        <caption style="caption-side: bottom; font-size: 0.85rem; margin-top: 8px;">Countries and their cities</caption>
+        <thead>
+          <tr><th>No.</th><th>Countries</th><th>Capital Cities</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Nigeria</td><td>Abuja</td></tr>
+          <tr><td>2</td><td>Ghana</td><td>Accra</td></tr>
+          <tr><td>3</td><td>Togo</td><td>Lomé</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td>Sum</td><td>3</td><td>3</td></tr>
+        </tfoot>
+      </table>
+
+      <h3>Code samples</h3>
+      <p><code>var person = { firstName: "John", lastName: "Doe", age: 50 };</code></p>
+      <p><samp>demo.example.com login: Apr 12 09:10:17 — Linux 2.6.10-grsec+gg3+e+...</samp></p>
+    </div>
+
+    <p class="demo-note">
+      💡 <strong>About this project:</strong> the original lived in <code>archive/DOCUMENTS/babaye.html</code>,
+      complete with a broken <code>styles.css</code> (a missing brace swallowed half the rules) and images that
+      only existed on one desktop. You can compare the before-and-after in the archive.
+    </p>
+  </main>
+
+</body>
+</html>
