@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List — Abdul Mueez Otoo</title>
+  <meta name="description" content="A to-do list app built with plain HTML, CSS and JavaScript — a revamped project from dgdd.com.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☑️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .todo {
+      width: min(480px, 100%);
+      margin: 0 auto;
+    }
+    .todo-form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .todo-form input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.98rem;
+      padding: 13px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .todo-form input:focus { border-color: var(--accent-1); }
+    .todo-form input::placeholder { color: var(--text-dim); }
+    .todo-filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .todo-filters button {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-dim);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 0;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .todo-filters button.active {
+      color: var(--accent-1);
+      border-color: var(--accent-1);
+    }
+    .todo-list { list-style: none; display: grid; gap: 10px; }
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      animation: slide-in 0.25s ease;
+    }
+    @keyframes slide-in {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: none; }
+    }
+    .todo-item input[type="checkbox"] {
+      width: 19px; height: 19px;
+      accent-color: var(--accent-1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .todo-item .text {
+      flex: 1;
+      font-size: 0.96rem;
+      word-break: break-word;
+      transition: color 0.2s;
+    }
+    .todo-item.done .text {
+      color: var(--text-dim);
+      text-decoration: line-through;
+    }
+    .todo-item .del {
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .todo-item .del:hover { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+    .todo-empty {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      padding: 28px 0;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+    .todo-count {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .todo-count button {
+      background: none;
+      border: none;
+      color: var(--accent-2);
+      font: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.8em;
+      font-family: var(--font-body);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="demo-page">
+    <div class="demo-nav">
+      <a class="back" href="../index.html#projects">← Back to portfolio</a>
+      <h1>To-Do List ☑️</h1>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/abdulmueezotoo/dgdd.com" target="_blank" rel="noopener">View code ↗</a>
+    </div>
+
+    <div class="demo-shell">
+      <div class="todo">
+        <form class="todo-form" id="todoForm" autocomplete="off">
+          <input type="text" id="todoInput" placeholder="What needs doing?" maxlength="120" aria-label="New task">
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+
+        <div class="todo-filters" role="tablist" aria-label="Filter tasks">
+          <button type="button" data-filter="all" class="active">All</button>
+          <button type="button" data-filter="active">Active</button>
+          <button type="button" data-filter="done">Done</button>
+        </div>
+
+        <ul class="todo-list" id="todoList" aria-label="Tasks"></ul>
+
+        <div class="todo-count">
+          <span id="todoCount">0 tasks left</span>
+          <button type="button" id="clearDone">Clear completed</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="demo-note">
+      💡 <strong>About this project:</strong> the original "ToDo" page was a research task with a giant
+      red "VIDEO NOT AVAILABLE" warning and an adult-content popup. This one is an actual task manager:
+      add with <kbd>Enter</kbd>, toggle, filter, delete — and everything is saved in your browser's
+      <code>localStorage</code>, so your tasks survive refreshes.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "dgdd.todos.v1";
+
+      var form = document.getElementById("todoForm");
+      var input = document.getElementById("todoInput");
+      var list = document.getElementById("todoList");
+      var countEl = document.getElementById("todoCount");
+      var clearDoneBtn = document.getElementById("clearDone");
+      var filterBtns = document.querySelectorAll(".todo-filters button");
+
+      var todos = load();
+      var filter = "all";
+
+      function load() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          var parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+        } catch (e) { /* storage full/blocked — app still works for the session */ }
+      }
+
+      function visible() {
+        if (filter === "active") return todos.filter(function (t) { return !t.done; });
+        if (filter === "done") return todos.filter(function (t) { return t.done; });
+        return todos;
+      }
+
+      function render() {
+        list.innerHTML = "";
+        var items = visible();
+
+        if (items.length === 0) {
+          var empty = document.createElement("li");
+          empty.className = "todo-empty";
+          empty.textContent = filter === "all"
+            ? "Nothing here yet — add your first task above ✨"
+            : "No " + filter + " tasks right now.";
+          list.appendChild(empty);
+        }
+
+        items.forEach(function (todo) {
+          var li = document.createElement("li");
+          li.className = "todo-item" + (todo.done ? " done" : "");
+
+          var cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = todo.done;
+          cb.setAttribute("aria-label", "Mark \"" + todo.text + "\" as " + (todo.done ? "active" : "done"));
+          cb.addEventListener("change", function () {
+            todo.done = cb.checked;
+            save();
+            render();
+          });
+
+          var span = document.createElement("span");
+          span.className = "text";
+          span.textContent = todo.text;
+
+          var del = document.createElement("button");
+          del.className = "del";
+          del.textContent = "✕";
+          del.setAttribute("aria-label", "Delete \"" + todo.text + "\"");
+          del.addEventListener("click", function () {
+            todos = todos.filter(function (t) { return t !== todo; });
+            save();
+            render();
+          });
+
+          li.appendChild(cb);
+          li.appendChild(span);
+          li.appendChild(del);
+          list.appendChild(li);
+        });
+
+        var left = todos.filter(function (t) { return !t.done; }).length;
+        countEl.textContent = left === 1 ? "1 task left" : left + " tasks left";
+        clearDoneBtn.style.visibility = todos.some(function (t) { return t.done; }) ? "visible" : "hidden";
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        todos.push({ text: text, done: false });
+        save();
+        input.value = "";
+        input.focus();
+        render();
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filter = btn.dataset.filter;
+          filterBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          render();
+        });
+      });
+
+      clearDoneBtn.addEventListener("click", function () {
+        todos = todos.filter(function (t) { return !t.done; });
+        save();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

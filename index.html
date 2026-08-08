@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdul Mueez Otoo — Web &amp; Mobile Developer</title>
+  <meta name="description" content="Portfolio of Abdul Mueez Otoo — web developer learning HTML, CSS, JavaScript and Flutter. Based in Accra, Ghana.">
+  <meta property="og:title" content="Abdul Mueez Otoo — Web &amp; Mobile Developer">
+  <meta property="og:description" content="Portfolio of Abdul Mueez Otoo — web &amp; mobile developer in training. HTML, CSS, JavaScript, Flutter.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">mueez<span>.dev</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn btn-primary btn-sm" href="https://github.com/abdulmueezotoo" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> Open to learning, building &amp; collaborating</span>
+        <h1>Hi, I'm <span class="grad">Abdul Mueez Otoo</span></h1>
+        <p class="typed-line"><span id="typed"></span><span class="cursor">&nbsp;</span></p>
+        <p class="lede">
+          A self-taught developer from Accra, Ghana, teaching myself to build for the web
+          and mobile. I started <strong>dgdd.com</strong> as an HTML playground — now it's my corner
+          of the internet, and this is my work in progress.
+        </p>
+        <div class="hero-cta">
+          <a href="#projects" class="btn btn-primary">View my work</a>
+          <a href="#contact" class="btn btn-ghost">Get in touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>4+</strong><span>technologies learning</span></div>
+          <div class="stat"><strong>6+</strong><span>projects &amp; experiments</span></div>
+          <div class="stat"><strong>∞</strong><span>curiosity</span></div>
+        </div>
+      </div>
+
+      <div class="portrait-wrap reveal">
+        <div class="portrait-ring"></div>
+        <img class="portrait" src="assets/img/didi.jpg" alt="Portrait of Abdul Mueez Otoo" loading="eager">
+        <span class="chip html"><span class="ic">🌐</span> HTML · CSS · JS</span>
+        <span class="chip flutter"><span class="ic">📱</span> Flutter</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">About me</span>
+        <h2>A tech enthusiast focused on technology &amp; its future</h2>
+        <p class="lede">That was the mission statement of the original dgdd.com — I'm keeping it.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            I'm a developer in training with a thing for <strong>clean, functional interfaces</strong>.
+            My journey started with plain HTML — tables, lists, and a questionable choice of
+            background colors — and has grown into a real interest in
+            <strong>front-end web development</strong> and <strong>Flutter</strong> for mobile.
+          </p>
+          <p>
+            This website started as a folder of W3Schools-era experiments
+            (<em>hello world</em>, a calculator that didn't calculate, a "video not available"
+            page that warned you about adult content 😅). I've kept it all in the
+            <a href="archive/index.html" target="_blank" rel="noopener">archive</a> —
+            it's good to remember where you started.
+          </p>
+          <p>
+            Right now I'm leveling up my JavaScript, exploring Flutter, and turning old
+            experiments into things that actually work. <strong>Next up:</strong> real-world
+            projects, one commit at a time.
+          </p>
+          <div class="facts">
+            <div class="fact"><span class="label">Location</span><span class="value">Accra, Ghana 🇬🇭</span></div>
+            <div class="fact"><span class="label">Focus</span><span class="value">Web + Mobile</span></div>
+            <div class="fact"><span class="label">Currently</span><span class="value">Learning Flutter</span></div>
+            <div class="fact"><span class="label">Status</span><span class="value">Building in public</span></div>
+          </div>
+        </div>
+
+        <div class="journey reveal">
+          <div class="journey-item">
+            <span class="when">The beginning</span>
+            <h3>Hello World 🖖</h3>
+            <p>An empty <code>&lt;body&gt;</code> with big dreams. First HTML file — ever.</p>
+          </div>
+          <div class="journey-item">
+            <span class="when">The W3Schools era</span>
+            <h3>Tables, lists &amp; a broken calculator</h3>
+            <p>Learning by copying tutorials, breaking them, and figuring out why. The calculator had buttons but no brain.</p>
+          </div>
+          <div class="journey-item">
+            <span class="when">Now</span>
+            <h3>Building things that work</h3>
+            <p>Vanilla JS that actually computes. To-do lists that remember you. A portfolio that exists on the internet.</p>
+          </div>
+          <div class="journey-item">
+            <span class="when">Next</span>
+            <h3>Flutter &amp; real-world projects</h3>
+            <p>Taking the skills mobile, and shipping projects that solve real problems.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section class="skills" id="skills">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Skills</span>
+        <h2>What I'm working with</h2>
+        <p class="lede">Web first, mobile next — and always learning.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-icon ic-html5">5</div>
+          <h3>HTML5</h3>
+          <p>Semantic markup, tables, forms, media — the foundation of everything here.</p>
+          <div class="level"><i style="width: 85%"></i></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon ic-css3">3</div>
+          <h3>CSS3</h3>
+          <p>Layouts, flexbox &amp; grid, animations, responsive design — dark mode included.</p>
+          <div class="level"><i style="width: 75%"></i></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon ic-js">JS</div>
+          <h3>JavaScript</h3>
+          <p>Vanilla DOM scripting, events, small apps — the calculator works now, promise.</p>
+          <div class="level"><i style="width: 55%"></i></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon ic-flutter">Fl</div>
+          <h3>Flutter</h3>
+          <p>Mobile development — currently learning. Android dreams, one widget at a time.</p>
+          <div class="level"><i style="width: 25%"></i></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon ic-git">Git</div>
+          <h3>Git &amp; GitHub</h3>
+          <p>Version control, commits, branches, PRs — this whole site is living proof.</p>
+          <div class="level"><i style="width: 55%"></i></div>
+        </div>
+        <div class="skill-card reveal">
+          <div class="skill-icon ic-resp">⬒</div>
+          <h3>Responsive Design</h3>
+          <p>From 1366px desktops to tiny phones — layouts that survive the squeeze.</p>
+          <div class="level"><i style="width: 60%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Projects</span>
+        <h2>Things I've built</h2>
+        <p class="lede">Old experiments, revamped into things that actually work. More coming soon.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal">
+          <div class="project-thumb thumb-calc">8÷2</div>
+          <div class="project-body">
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <h3>Calculator</h3>
+            <p>Originally a table of buttons with no brain — now a fully working calculator with keyboard support, backspace, percentages and more.</p>
+            <div class="project-links">
+              <a href="projects/calculator.html">Live demo →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-thumb thumb-todo">☑</div>
+          <div class="project-body">
+            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <h3>To-Do List</h3>
+            <p>The original "ToDo" page was a research task with a giant red warning. This one is a real task manager — add, complete, delete, filter, and it remembers you.</p>
+            <div class="project-links">
+              <a href="projects/todo.html">Live demo →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-thumb thumb-basics">&lt;/&gt;</div>
+          <div class="project-body">
+            <div class="tags"><span>HTML</span><span>CSS</span></div>
+            <h3>HTML &amp; CSS Basics</h3>
+            <p>My original tutorial page — headings, lists, tables, quotes and the box model — cleaned up, with working images and fixed styles.</p>
+            <div class="project-links">
+              <a href="projects/html-basics.html">Live demo →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card soon reveal">
+          <div class="project-thumb thumb-soon">📱</div>
+          <div class="project-body">
+            <div class="tags"><span>Flutter</span></div>
+            <h3>Flutter Mobile App</h3>
+            <p>My first mobile project is in the works. This card is reserved for the day it ships.</p>
+            <div class="project-links"><span style="color: var(--text-dim); font-size: 0.9rem;">Coming soon</span></div>
+          </div>
+        </article>
+
+        <article class="project-card soon reveal">
+          <div class="project-thumb thumb-soon">✨</div>
+          <div class="project-body">
+            <div class="tags"><span>?</span></div>
+            <h3>Next Big Thing</h3>
+            <p>Reserved for whatever I build next. Ideas welcome — this could be your project.</p>
+            <div class="project-links"><span style="color: var(--text-dim); font-size: 0.9rem;">Coming soon</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-card reveal">
+        <h2>Let's build something 👋</h2>
+        <p>
+          Whether you want to collaborate, have a project in mind, or just want to
+          talk tech (or banku and stew), my inbox is open.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:abdulmueezotoo@users.noreply.github.com">✉️ Email me</a>
+          <a class="btn btn-ghost" href="https://github.com/abdulmueezotoo" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <div class="contact-mini">
+          <span>📍 Accra, Ghana</span>
+          <span>·</span>
+          <span>💻 <a href="https://github.com/abdulmueezotoo" target="_blank" rel="noopener">github.com/abdulmueezotoo</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <span class="brand">mueez<span>.dev</span></span>
+      <p>Built with plain HTML, CSS &amp; JavaScript — no frameworks, just vibes. © <span id="year">2026</span> Abdul Mueez Otoo · dgdd.com</p>
+      <p style="margin-top: 6px;">Original experiments preserved in the <a href="archive/index.html" target="_blank" rel="noopener">archive</a> 📦</p>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
